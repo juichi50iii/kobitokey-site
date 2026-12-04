@@ -1353,7 +1353,7 @@ footer { background: var(--ink); color: var(--band-fg); padding-block: 56px 40px
       lx.beginPath(); L.forEach(([x, y], i) => i ? lx.lineTo(x, y) : lx.moveTo(x, y)); for (let i = Rr.length - 1; i >= 0; i--) lx.lineTo(Rr[i][0], Rr[i][1]); lx.closePath();
       lx.globalAlpha = la; lx.fillStyle = LINE; lx.fill(); lx.globalAlpha = 1; };
     const LAG = 0.4;
-    const PUP = 0.15;
+    const PUP = 0.05;
     const BH = 0.3, BT0 = 0.45, BT1 = 0.75, LW0 = 3, LW1 = 6.5, X0 = 0.2;
     const EXP = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? Math.pow(2, 20 * x - 10) / 2 : (2 - Math.pow(2, -20 * x + 10)) / 2;
     const EXPV = (x) => (EXP(Math.min(1, x + 0.005)) - EXP(Math.max(0, x - 0.005))) / 0.01 / 6.93;
@@ -1385,7 +1385,7 @@ footer { background: var(--ink); color: var(--band-fg); padding-block: 56px 40px
     const measure = () => { const W = t.clientWidth, hw = W / 2; R = ARC.R * cw();
       sF = R >= hw ? R - Math.sqrt(R * R - hw * hw) : R;
       B = Math.ceil(sF + 6); t.style.setProperty("--arcB", B + "px"); t.style.setProperty("--R", R.toFixed(1) + "px"); t.style.setProperty("--s", sF.toFixed(2) + "px");
-      const w = cw(), h = w * 0.7; P = Math.max(sF + 14, h * 0.25) + h * (innerWidth >= 768 ? (window.__pupPC ?? PUP_PC) : PUP);
+      const w = cw(), h = w * 0.7; P = Math.max(sF + 14, h * 0.25) + h * (innerWidth >= 768 ? (window.__pupPC ?? PUP_PC) : (window.__pupSP ?? PUP));
       OV = innerWidth >= 768 ? OV_SP * w / OV_W : OV_SP;
       im.style.width = w + "px"; im.style.height = (w * IMG_AR) + "px";
       clip();
